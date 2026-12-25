@@ -181,17 +181,96 @@ html{overflow-anchor:none}#projets{position:relative}#big.bye{position:absolute;
 </section>
 
 <style>
-.rows{margin-top:22px}.rows li{position:relative;display:grid;grid-template-columns:180px minmax(0,1fr);gap:4px 32px;padding:0 0 36px 38px}.rows li:last-child{padding-bottom:0}.rows .d{color:var(--soft);padding-top:2px;transition:color .2s}.rows h3{font-size:21px;margin-bottom:3px;transition:color .2s}.rows p{max-width:66ch}
-.rows li::before{content:"";position:absolute;left:7px;top:9px;bottom:-9px;width:2px;background:var(--rose)}.rows li:last-child::before{bottom:0;background:linear-gradient(var(--rose),transparent)}
-.rows li::after{content:"";box-sizing:border-box;position:absolute;left:0;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--red);transition:background .2s,box-shadow .2s}
-@media(hover:hover){.rows li:hover .d,.rows li:hover h3{color:var(--red)}.rows li:hover::after{background:var(--red);box-shadow:0 0 0 6px var(--blush)}}
 .chips{display:flex;flex-wrap:wrap;gap:2px 20px;margin-top:6px}.chips>*{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0;border-radius:6px;background:none;font-size:15.5px;font-weight:600}.chips img{width:19px;height:19px;object-fit:contain}.chips button:hover{background:none;color:var(--red)}
-@media(max-width:640px){.rows li{grid-template-columns:minmax(0,1fr);padding-left:32px}}
+#experience .xp{position:relative;display:grid;gap:112px;margin-top:44px}
+#experience .xp>li{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(28px,6vw,90px);align-items:center}
+#experience .xp>li:nth-of-type(even) .tx{order:2}
+#experience h3{font-size:clamp(32px,4vw,50px);line-height:1.04}
+#experience .rl{font:italic 400 clamp(21px,2vw,25px)/1.3 "Instrument Serif",Georgia,serif;margin:8px 0 14px;color:var(--red)}
+#experience .tx p{max-width:50ch}
+#experience .scn{display:block;width:100%;height:auto;overflow:visible}
+#experience .scn text{font:600 19px Figtree,system-ui,sans-serif;fill:var(--ink)}
+#experience .ln{fill:none;stroke:var(--rose);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#experience .lk{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#experience .lr{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#experience .nd{fill:#fff;stroke:var(--ink);stroke-width:2.6;transition:stroke .25s,fill .25s}
+#experience .pt{fill:var(--red)}
+#experience .ps{fill:#dc93a8}
+#experience .ln{transition:stroke .25s}
+#experience #fil{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#experience #fil path{fill:none;stroke:var(--rose);stroke-width:3;stroke-linecap:round}
+#experience .go .wl{animation:fwl 5s infinite}
+#experience .go .al{animation:fal 3.2s infinite;transform-box:fill-box;transform-origin:50% 0}
+#experience .go .rg{animation:frg 3.2s infinite;transform-box:fill-box;transform-origin:center}
+#experience .go .bul{animation:fbu 5s infinite}
+#experience .go .b2{animation-delay:.7s}
+#experience{position:relative}
+@media(prefers-reduced-motion:reduce){#experience .mv{display:none}}
+#formation .pas{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:20px;padding-bottom:10px}
+#formation #mont{position:absolute;left:0;top:0;width:100%;height:430px;overflow:visible;pointer-events:none}
+#formation #mont path{fill:none;stroke:var(--rose);stroke-width:3}
+#formation .pas li{position:relative;padding-top:34px}
+#formation .pas li:nth-of-type(1){margin-top:270px}
+#formation .pas li:nth-of-type(2){margin-top:165px}
+#formation .pas li:nth-of-type(3){margin-top:60px}
+#formation h3{font-size:clamp(32px,3.7vw,48px);line-height:1.04;transition:color .25s}
+#formation .dt{color:var(--soft)}
+#formation .q{font-weight:700;margin:8px 0 4px;text-wrap:balance}
+#formation .n{font:italic 400 30px/1.2 "Instrument Serif",Georgia,serif;color:var(--red)}
+#formation .pas li::before{content:"";box-sizing:border-box;position:absolute;top:-9px;left:0;width:18px;height:18px;border-radius:50%;background:var(--bg);border:3px solid var(--red);transition:background .25s,box-shadow .25s}
+#formation .pas li:last-child::before{background:var(--red)}
+#formation #cap{position:absolute;z-index:2;left:0;top:0;width:50px;height:50px;margin:-54px 0 0 -25px;fill:var(--red);pointer-events:none}
+#benevolat .lk{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#benevolat .lr{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#benevolat .soft{max-width:72ch}
+#benevolat .bn{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:22px}
+#benevolat #corde{position:absolute;top:0;left:calc(50% - 50vw);width:100vw;height:90px;pointer-events:none}
+#benevolat #corde path{fill:none;stroke:var(--rose);stroke-width:4;vector-effect:non-scaling-stroke}
+#benevolat .bn li{--l:70px;display:grid;justify-items:center;align-content:start}
+#benevolat .bd{position:relative;margin-top:calc(var(--y) + var(--l));width:min(100%,250px);transform-origin:50% calc(-1*var(--l))}
+#benevolat .bd::before{content:"";position:absolute;z-index:1;left:50%;bottom:calc(100% - 20px);width:3px;margin-left:-1.5px;height:calc(var(--l) + 20px);background:var(--red);pointer-events:none}
+#benevolat .fl{display:block;position:relative;width:100%;height:292px;padding:0;border-radius:20px;background:none!important;color:var(--ink)!important;perspective:1000px;font-weight:400}
+#benevolat .in{display:block;position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,.7,.2,1)}
+#benevolat .f .in{transform:rotateY(180deg)}
+#benevolat .fr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:36px 16px 18px;border-radius:20px;background:#fff;box-shadow:0 16px 36px #2a111817,0 2px 6px #2a11180d;text-align:center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#benevolat .bk{transform:rotateY(180deg);font-size:15.5px;line-height:1.5;text-wrap:pretty}
+#benevolat .fr::after{content:"";position:absolute;top:14px;left:50%;width:38px;height:8px;margin-left:-19px;border-radius:9px;background:#f0dde2}
+#benevolat .fr svg{width:54px;height:54px;margin-bottom:12px}
+#benevolat .fr b{font:700 21px/1.18 var(--disp);text-wrap:balance}
+#benevolat .fr i{font:italic 400 21px/1.2 "Instrument Serif",Georgia,serif;color:var(--red);margin-top:9px}
+#benevolat .fr small{margin-top:4px;font-size:15px;color:var(--soft)}
+#benevolat .sw .bd{animation:fsw 3.4s cubic-bezier(.3,0,.4,1) both}
+#benevolat .sw li:nth-of-type(2) .bd{animation-delay:.1s}
+#benevolat .sw li:nth-of-type(3) .bd{animation-delay:.2s}
+#benevolat .sw li:nth-of-type(4) .bd{animation-delay:.3s}
+@keyframes fwl{0%,12%{stroke-dashoffset:120}30%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:120}}@keyframes fal{0%,48%,78%,100%{transform:rotate(0)}54%,66%{transform:rotate(13deg)}60%,72%{transform:rotate(-13deg)}}@keyframes frg{0%,48%{opacity:0;transform:scale(.7)}58%{opacity:1}85%,100%{opacity:0;transform:scale(1.35)}}@keyframes fbu{0%,10%{opacity:0;transform:translateY(8px)}18%,92%{opacity:1;transform:none}100%{opacity:0}}@keyframes fsw{0%{transform:rotate(8deg)}20%{transform:rotate(-6deg)}40%{transform:rotate(4deg)}60%{transform:rotate(-2.2deg)}80%{transform:rotate(1deg)}100%{transform:none}}
+@media(max-width:860px){#experience .xp{gap:60px}
+#experience .xp>li{grid-template-columns:minmax(0,1fr);gap:22px}
+#experience .xp>li:nth-of-type(even) .tx{order:0}
+#experience #fil{display:none}#formation .pas{grid-template-columns:minmax(0,1fr);gap:36px;margin-top:34px}
+#formation .pas li:nth-of-type(n){margin:0;padding:0 0 0 42px}
+#formation #mont{height:100%}
+#formation .pas li::before{top:8px}
+#formation #cap{display:none}#benevolat .bn{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+#benevolat #corde{display:none}
+#benevolat .bn li{--l:44px}
+#benevolat .bd{margin-top:var(--l)}}
+@media(max-width:540px){#benevolat .bn{grid-template-columns:minmax(0,1fr)}
+#benevolat .bd{width:260px}
+#benevolat .fl{height:270px}}
 </style>
-<section id="experience"><h2>Expérience</h2><ul class="rows">
-<li><span class="d">8 juin au 8 sept. 2026</span><div><h3>Tunisian Cloud, stagiaire</h3><p>Intelligence Pipeline, une plateforme OSINT. Un monolithe modulaire collecte des informations depuis des flux RSS, des API et des web scrapers, les traite, puis les analyse par IA.</p><div class="chips"><button data-logo="go" aria-label="Voir Go dans mes outils"><img src="logos/go.svg" alt="">Go</button><button data-logo="angular" aria-label="Voir Angular dans mes outils"><img src="logos/angular.svg" alt="">Angular</button><button data-logo="postgresql" aria-label="Voir PostgreSQL dans mes outils"><img src="logos/postgresql.svg" alt="">PostgreSQL</button><span>gofeed</span></div></div></li>
-<li><span class="d">1 juil. au 15 août 2026</span><div><h3>Keystone, stagiaire</h3><p>Un mini-laboratoire SOC : détection réseau, supervision et alertes, centralisation des logs.</p><div class="chips"><span>Suricata</span><span>Wazuh</span><button data-logo="graylog" aria-label="Voir Graylog dans mes outils"><img src="logos/graylog.svg" alt="">Graylog</button></div></div></li>
-<li><span class="d">Été 2024</span><div><h3>GRSS Consulting, développeuse web stagiaire</h3><p>Une plateforme d'e-learning développée de bout en bout : cours, suivi des élèves, salons de discussion et quiz. Interfaces responsives et maquettes.</p><div class="chips"><button data-logo="react" aria-label="Voir React dans mes outils"><img src="logos/react.svg" alt="">React</button><button data-logo="nodejs" aria-label="Voir Node.js dans mes outils"><img src="logos/nodejs.svg" alt="">Node.js</button><button data-logo="express" aria-label="Voir Express dans mes outils"><img src="logos/express.svg" alt="">Express</button><button data-logo="figma" aria-label="Voir Figma dans mes outils"><img src="logos/figma.svg" alt="">Figma</button></div></div></li></ul></section>
+<section id="experience"><h2>Expérience</h2><svg id="fil" aria-hidden="true"><path/></svg><ul class="xp">
+<li><div class="tx"><h3>Tunisian Cloud</h3><p class="rl">Stagiaire, 8 juin au 8 sept. 2026</p><p>Intelligence Pipeline, une plateforme OSINT. Un monolithe modulaire collecte des informations depuis des flux RSS, des API et des web scrapers, les traite, puis les analyse par IA.</p><div class="chips"><button data-logo="go" aria-label="Voir Go dans mes outils"><img src="logos/go.svg" alt="">Go</button><button data-logo="angular" aria-label="Voir Angular dans mes outils"><img src="logos/angular.svg" alt="">Angular</button><button data-logo="postgresql" aria-label="Voir PostgreSQL dans mes outils"><img src="logos/postgresql.svg" alt="">PostgreSQL</button><span>gofeed</span></div></div><svg class="scn" viewBox="0 0 560 280" role="img" aria-label="Des flux RSS, des API et des web scrapers alimentent un traitement, puis une analyse par IA"><path class="ln" d="M96 46C190 46 190 140 268 140"/><path class="ln" d="M96 140H268"/><path class="ln" d="M96 234C190 234 190 140 268 140"/><path class="ln" d="M330 140H410"/><path class="ln" d="M470 140H560"/><circle class="pt mv" r="6"><animateMotion dur="2.6s" begin="-0s" repeatCount="indefinite" path="M96 46C190 46 190 140 268 140" calcMode="spline" keyTimes="0;1" keySplines=".4 0 .4 1"/></circle><circle class="ps mv" r="6"><animateMotion dur="2.6s" begin="-0.9s" repeatCount="indefinite" path="M96 140H268" calcMode="spline" keyTimes="0;1" keySplines=".4 0 .4 1"/></circle><circle class="pt mv" r="6"><animateMotion dur="2.6s" begin="-1.7s" repeatCount="indefinite" path="M96 234C190 234 190 140 268 140" calcMode="spline" keyTimes="0;1" keySplines=".4 0 .4 1"/></circle><circle class="ps mv" r="6"><animateMotion dur="2.6s" begin="-1.4s" repeatCount="indefinite" path="M96 46C190 46 190 140 268 140" calcMode="spline" keyTimes="0;1" keySplines=".4 0 .4 1"/></circle><circle class="ps mv" r="6"><animateMotion dur="2.6s" begin="-0.4s" repeatCount="indefinite" path="M96 234C190 234 190 140 268 140" calcMode="spline" keyTimes="0;1" keySplines=".4 0 .4 1"/></circle><circle class="pt mv" r="6"><animateMotion dur="1.3s" begin="-0.6s" repeatCount="indefinite" path="M330 140H410" calcMode="spline" keyTimes="0;1" keySplines=".4 0 .4 1"/></circle><circle class="pt mv" r="6"><animateMotion dur="1.3s" begin="-1.2s" repeatCount="indefinite" path="M470 140H560" calcMode="spline" keyTimes="0;1" keySplines=".4 0 .4 1"/></circle><text x="0" y="52">RSS</text><text x="0" y="146">API</text><text x="0" y="240">Web</text>
+<circle class="nd" cx="300" cy="140" r="33"/><path class="lk" d="M286 128h28M290 140h20M295 152h10"/><text x="300" y="206" text-anchor="middle">Traitement</text>
+<circle class="nd" cx="440" cy="140" r="33" style="stroke:var(--red)"/><path class="lr" d="M440 121c2 13 6 17 19 19-13 2-17 6-19 19-2-13-6-17-19-19 13-2 17-6 19-19z"/><text x="440" y="206" text-anchor="middle">Analyse IA</text></svg></li>
+<li><div class="tx"><h3>Keystone</h3><p class="rl">Stagiaire, 1 juil. au 15 août 2026</p><p>Un mini-laboratoire SOC : détection réseau, supervision et alertes, centralisation des logs. J'y ai simulé des attaques contre une base de données, un serveur mail et une application web.</p><div class="chips"><span>Suricata</span><span>Wazuh</span><button data-logo="graylog" aria-label="Voir Graylog dans mes outils"><img src="logos/graylog.svg" alt="">Graylog</button></div></div><svg class="scn" viewBox="0 0 560 280" role="img" aria-label="Le trafic réseau est inspecté, une alerte sonne et les logs sont centralisés"><path class="ln" d="M0 140H236"/><path class="ln" d="M306 140H560"/><path class="ln" d="M270 105V84"/><circle class="ps mv" r="6"><animateMotion dur="2.4s" begin="-0s" repeatCount="indefinite" path="M0 140H236" calcMode="spline" keyTimes="0;1" keySplines=".4 0 .4 1"/></circle><circle class="ps mv" r="6"><animateMotion dur="2.4s" begin="-0.8s" repeatCount="indefinite" path="M0 140H236" calcMode="spline" keyTimes="0;1" keySplines=".4 0 .4 1"/></circle><circle class="pt mv" r="8"><animateMotion dur="2.4s" begin="-1.6s" repeatCount="indefinite" path="M0 140H236" calcMode="spline" keyTimes="0;1" keySplines=".4 0 .4 1"/></circle><circle class="ps mv" r="6"><animateMotion dur="2.4s" begin="-0.3s" repeatCount="indefinite" path="M306 140H560" calcMode="spline" keyTimes="0;1" keySplines=".4 0 .4 1"/></circle><circle class="ps mv" r="6"><animateMotion dur="2.4s" begin="-1.1s" repeatCount="indefinite" path="M306 140H560" calcMode="spline" keyTimes="0;1" keySplines=".4 0 .4 1"/></circle><circle class="nd" cx="270" cy="140" r="35"/><circle class="lk" cx="266" cy="136" r="13"/><path class="lk" d="M276 146l11 11"/><text x="270" y="206" text-anchor="middle">Détection</text>
+<circle class="lr rg" cx="270" cy="52" r="36" opacity="0"/><g class="al"><path class="lr" d="M252 64c5-5 5-12 5-19a13 13 0 0 1 26 0c0 7 0 14 5 19zM265 71c2 4 8 4 10 0"/></g><text x="306" y="46">Alerte</text>
+<rect class="nd" x="410" y="104" width="86" height="72" rx="12"/><path class="lk wl" stroke-dasharray="120" d="M426 124h50M426 140h34M426 156h44"/><text x="453" y="206" text-anchor="middle">Logs</text></svg></li>
+<li><div class="tx"><h3>GRSS Consulting</h3><p class="rl">Développeuse web stagiaire, été 2024</p><p>Une plateforme d'e-learning développée de bout en bout : cours, suivi des élèves, salons de discussion et quiz. Interfaces responsives et maquettes.</p><div class="chips"><button data-logo="react" aria-label="Voir React dans mes outils"><img src="logos/react.svg" alt="">React</button><button data-logo="nodejs" aria-label="Voir Node.js dans mes outils"><img src="logos/nodejs.svg" alt="">Node.js</button><button data-logo="express" aria-label="Voir Express dans mes outils"><img src="logos/express.svg" alt="">Express</button><button data-logo="figma" aria-label="Voir Figma dans mes outils"><img src="logos/figma.svg" alt="">Figma</button></div></div><svg class="scn" viewBox="0 0 560 280" role="img" aria-label="Une plateforme d'e-learning : cours, discussion et quiz"><rect class="nd" x="60" y="14" width="440" height="226" rx="18"/><path class="ln" d="M60 52H500"/><circle class="ps" cx="82" cy="33" r="5"/><circle class="ps" cx="98" cy="33" r="5"/><circle class="ps" cx="114" cy="33" r="5"/>
+<path class="lk" d="M88 84h84v58H88z"/><path class="lr" d="M122 101l18 12-18 12z"/><path class="ln" d="M88 164h84M88 182h56"/><path class="lr wl" stroke-dasharray="120" d="M88 164h60"/><text x="130" y="222" text-anchor="middle">Cours</text>
+<g class="bul"><path class="lk" d="M222 84h74a9 9 0 0 1 9 9v18a9 9 0 0 1-9 9h-56l-14 12v-12h-4a9 9 0 0 1-9-9V93a9 9 0 0 1 9-9z"/><path class="ln" d="M228 102h58"/></g><g class="bul b2"><path class="lr" d="M252 142h74a9 9 0 0 1 9 9v16a9 9 0 0 1-9 9h-4v12l-14-12h-56a9 9 0 0 1-9-9v-16a9 9 0 0 1 9-9z"/><path class="ln" d="M260 159h54"/></g><text x="278" y="222" text-anchor="middle">Discussion</text>
+<g class="lk"><circle cx="386" cy="94" r="9"/><circle cx="386" cy="132" r="9"/><circle cx="386" cy="170" r="9"/></g><path class="ln" d="M408 94h62M408 132h50M408 170h58"/><path class="lr wl" stroke-dasharray="120" d="M380 131l6 7 14-17"/><text x="428" y="222" text-anchor="middle">Quiz</text></svg></li>
+</ul></section>
 
 
 <style>
@@ -211,14 +290,16 @@ html{overflow-anchor:none}#projets{position:relative}#big.bye{position:absolute;
 
 
 
-<section id="formation"><h2>Formation</h2><ul class="rows">
-<li><span class="d">Depuis sept. 2025</span><div><h3>Diplôme d'ingénieur en systèmes informatiques</h3><p>Faculté des Sciences de Tunis El Manar. Architecture des ordinateurs, systèmes embarqués, réseaux avancés, administration des systèmes.</p></div></li>
-<li><span class="d">2023 à 2025</span><div><h3>Cycle préparatoire intégré (MPI-MI)</h3><p>Faculté des Sciences de Tunis El Manar. Systèmes d'exploitation, réseaux, bases de données, mathématiques.</p></div></li>
-<li><span class="d">Juin 2023</span><div><h3>Baccalauréat en mathématiques, 17,24/20</h3><p>Mention Très Bien, Lycée Tabarka.</p></div></li></ul></section>
-<section id="benevolat"><h2>Bénévolat</h2><p class="soft">Avec Securinets FST, le club de cybersécurité de ma faculté.</p><ul class="rows">
-<li><span class="d">2026-2027</span><div><h3>Co-présidente de CTF 103</h3><p>L'événement annuel du club. Je coordonne les équipes et les tâches, je travaille sur le thème et la décoration, et je cherche sponsors et partenaires.</p></div></li>
-<li><span class="d">2025-2026</span><div><h3>Secrétaire générale</h3><p>Communication, supervision, planification et organisation. Préparation des archives annuelles et de la documentation.</p></div></li>
-<li><span class="d">Depuis 2025</span><div><h3>Membre de l'équipe technique</h3><p>Animation de workshops et contribution à l'infrastructure des CTF et des hackathons du club.</p></div></li></ul></section>
+<section id="formation"><h2>Formation</h2><ul class="pas"><svg id="mont" aria-hidden="true"><path/><path stroke-dasharray="2 12" stroke-linecap="round"/></svg><svg id="cap" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 1 9.2l11 5.2 8.6-4.1v5.4h1.6V9.2z"/><path d="M5.4 12.9v3.6c0 1.5 3 2.9 6.6 2.9s6.6-1.4 6.6-2.9v-3.6L12 16z"/></svg>
+<li><p class="dt">Juin 2023</p><h3>Bac</h3><p class="n">17,24/20, mention Très Bien</p><p class="q">Baccalauréat en mathématiques</p><p>Lycée Tabarka.</p></li>
+<li><p class="dt">2023 à 2025</p><h3>Prépa</h3><p class="q">Cycle préparatoire intégré (MPI-MI)</p><p>Faculté des Sciences de Tunis El Manar. Systèmes d'exploitation, réseaux, bases de données, mathématiques.</p></li>
+<li><p class="dt">Depuis sept. 2025</p><h3>Ingénieure</h3><p class="q">Diplôme d'ingénieur en systèmes informatiques</p><p>Faculté des Sciences de Tunis El Manar. Architecture des ordinateurs, systèmes embarqués, réseaux avancés, administration des systèmes.</p></li></ul></section>
+<section id="benevolat"><h2>Bénévolat</h2><p class="soft">Avec <a href="https://www.securinetsfst.org/" target="_blank" rel="noopener">Securinets FST</a>, le club de cybersécurité de ma faculté, et <a href="https://www.securipress.space/" target="_blank" rel="noopener">Securipress</a>, un média de la communauté cybersécurité en Tunisie. <span>Retourne un badge pour voir mes missions.</span></p><ul class="bn"><svg id="corde" viewBox="0 0 100 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8Q50 88 100 8"/></svg>
+<li style="--y:26px"><div class="bd"><button class="fl" aria-pressed="false"><span class="in"><span class="fr"><svg viewBox="0 0 58 58" aria-hidden="true"><path class="lk" d="M14 52V8"/><path class="lr" d="M14 10c10-6 18 6 32 0v24c-14 6-22-6-32 0"/></svg><b>Co-présidente de CTF 103</b><i>Securinets FST</i><small>2026-2027</small></span><span class="fr bk">L'événement annuel du club. Je coordonne les équipes et les tâches, je travaille sur le thème et la décoration, et je cherche sponsors et partenaires.</span></span></button></div></li>
+<li style="--y:46px"><div class="bd"><button class="fl" aria-pressed="false"><span class="in"><span class="fr"><svg viewBox="0 0 58 58" aria-hidden="true"><rect class="lr" x="21" y="6" width="16" height="28" rx="8"/><path class="lk" d="M13 25v2a16 16 0 0 0 32 0v-2M29 43v9M20 52h18"/></svg><b>Coordinatrice des opérations</b><i>Securipress</i></span><span class="fr bk">J'organise les opérations et la présence de Securipress pendant les événements, et je réalise des reportages avec les invités.</span></span></button></div></li>
+<li style="--y:46px"><div class="bd"><button class="fl" aria-pressed="false"><span class="in"><span class="fr"><svg viewBox="0 0 58 58" aria-hidden="true"><path class="lk" d="M12 8h26a4 4 0 0 1 4 4v38H16a4 4 0 0 1-4-4z"/><path class="lr" d="M20 20h14M20 29h14M20 38h8"/><path class="lk" d="M42 40l8-20"/></svg><b>Secrétaire générale</b><i>Securinets FST</i><small>2025-2026</small></span><span class="fr bk">Communication, supervision, planification et organisation. Préparation des archives annuelles et de la documentation.</span></span></button></div></li>
+<li style="--y:26px"><div class="bd"><button class="fl" aria-pressed="false"><span class="in"><span class="fr"><svg viewBox="0 0 58 58" aria-hidden="true"><rect class="lk" x="6" y="11" width="46" height="36" rx="6"/><path class="lr" d="M15 23l7 6-7 6M28 36h12"/></svg><b>Membre de l'équipe technique</b><i>Securinets FST</i><small>Depuis 2025</small></span><span class="fr bk">Animation de workshops et contribution à l'infrastructure des CTF et des hackathons du club.</span></span></button></div></li>
+</ul></section>
 <style>
 #ctf .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:26px 0}#ctf .in{max-width:68ch;margin-top:10px}
 #ctf article{background:var(--blush);border-radius:24px;padding:24px;transition:background .3s,color .3s}#ctf article h3{font-size:26px;margin-bottom:6px}
@@ -359,6 +440,20 @@ if(!calm){const L=[...document.querySelectorAll('#term p')],T=L.map(p=>{const e=
 const ioT=new IntersectionObserver(v=>{if(!v[0].isIntersecting)return;ioT.disconnect();T.forEach(o=>o.t=o.e.textContent);let n=0,k=0,t0=performance.now();const f=t=>{let q=Math.floor((t-t0)/17);while(n<T.length){const{p,e,t:x}=T[n];p.classList.remove('h');if(q-k<x.length){e.textContent=x.slice(0,Math.max(0,q-k));return requestAnimationFrame(f)}e.textContent=x;k+=x.length+5;n++}};requestAnimationFrame(f)},{threshold:.35});ioT.observe($('term'))}
 $('cp').onclick=async()=>{const c=$('cp');try{await navigator.clipboard.writeText('briki.emna10@gmail.com');c.classList.add('done');c.ariaLabel='Adresse copiée';setTimeout(()=>{c.classList.remove('done');c.ariaLabel="Copier l'adresse e-mail"},1800)}catch{getSelection().selectAllChildren(c.previousElementSibling)}};
 
+
+/* Expérience, formation, bénévolat : le fil */
+{const Q=q=>document.querySelector(q),E=Q('#experience'),F=Q('.pas'),st=all('.pas li'),cap=$('cap'),[mu,md]=all('#mont path');let at=0;
+const put=()=>{const o=mu.getPointAtLength(mu.getTotalLength()*at);cap.style.transform=`translate(${o.x+9}px,${o.y}px)`};
+const lay=()=>{const slim=innerWidth<=860,b=E.getBoundingClientRect(),c=all('.xp .scn').map(e=>e.getBoundingClientRect());let d='';for(let i=0;i<2;i++){const x=c[i].left+c[i].width/2-b.left,y=c[i].bottom-b.top+6,u=c[i+1].left+c[i+1].width/2-b.left,v=c[i+1].top-b.top-18,m=(v-y)*.95;d+=`M${x} ${y}C${x} ${y+m} ${u} ${v-m} ${u} ${v}`}Q('#fil path').setAttribute('d',d);
+const r=F.getBoundingClientRect(),p=st.map(l=>{const q=l.getBoundingClientRect();return slim?[9,q.top-r.top+17]:[q.left-r.left+9,q.top-r.top]});if(slim){mu.setAttribute('d','M'+p.join('L'));md.setAttribute('d',`M${p[2]}V${r.height}`)}else{const g=(a,b)=>{const k=(b[0]-a[0])/2;return`C${a[0]+k} ${a[1]} ${b[0]-k} ${b[1]} ${b[0]} ${b[1]}`},e=p[2],w=r.width;mu.setAttribute('d','M'+p[0]+g(p[0],p[1])+g(p[1],p[2]));md.setAttribute('d',`M${e}C${e[0]+170} ${e[1]} ${w-120} ${e[1]-30} ${w} ${e[1]-56}`)}put()};
+const climb=()=>{if(calm){at=1;return put()}const t0=performance.now(),f=t=>{const k=Math.max(0,Math.min(1,(t-t0)/2600));at=k<.5?4*k*k*k:1-(-2*k+2)**3/2;put();if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+lay();document.fonts?.ready.then(lay);new ResizeObserver(lay).observe(E);new ResizeObserver(lay).observe(F);
+/* les dessins ne bougent que lorsqu'on les voit */
+const see=new IntersectionObserver(l=>l.forEach(e=>{const v=e.isIntersecting&&!calm;e.target.classList.toggle('go',v);v?e.target.unpauseAnimations():e.target.pauseAnimations()}),{threshold:.25});all('.xp .scn').forEach(e=>{e.pauseAnimations();see.observe(e)});
+/* badges */
+all('.bd').forEach(b=>{const f=b.firstElementChild,set=v=>{b.classList.toggle('f',v);f.ariaPressed=String(v)};let m=false;b.onpointerenter=e=>{if(e.pointerType=='mouse'){m=true;set(true)}};b.onpointerleave=e=>{if(e.pointerType=='mouse'){m=false;set(false)}};f.onclick=()=>{if(!m)set(!b.classList.contains('f'))}});
+/* première fois à l'écran */
+const once=(e,f,h)=>new IntersectionObserver((l,o)=>{if(l.some(x=>x.isIntersecting)){o.disconnect();f()}},{threshold:h}).observe(e);once(F,climb,.3);once(Q('.bn'),()=>Q('.bn').classList.add('sw'),.2)}
 /* Français / anglais. Le français est la source ; chaque texte affiché, même créé plus tard par le script, passe par ce dictionnaire. */
 {const E={
 "Projets":"Projects","Expérience":"Experience","Outils":"Tools","Bénévolat":"Volunteering","Contact":"Contact","Formation":"Education",
@@ -379,7 +474,7 @@ $('cp').onclick=async()=>{const c=$('cp');try{await navigator.clipboard.writeTex
 "Opération Sirocco":"Operation Sirocco","J'ai attaqué une fintech fictive de bout en bout, puis prouvé que chaque défense coupait l'attaque.":"I attacked a fictional fintech end to end, then proved that each defence stopped the attack.",
 "Attaque : phishing, brute force SSH, injection SQL, élévation de privilèges, persistance, exfiltration, déni de service":"Attack: phishing, SSH brute force, SQL injection, privilege escalation, persistence, exfiltration, denial of service",
 "Détection : Wazuh, Suricata et règles Python alignées sur MITRE ATT&CK":"Detection: Wazuh, Suricata and Python rules mapped to MITRE ATT&CK","Défense : MFA, RBAC, verrouillage de compte, fail2ban, requêtes paramétrées":"Defence: MFA, RBAC, account lockout, fail2ban, parameterised queries",
-"Docker Compose, Flask, SQLite, MariaDB, Kali Linux. Projet de fin d'année 2026-2027, en binôme, sur données synthétiques.":"Docker Compose, Flask, SQLite, MariaDB, Kali Linux..",
+"Docker Compose, Flask, SQLite, MariaDB, Kali Linux. Projet de fin d'année 2026-2027, en binôme, sur données synthétiques.":"Docker Compose, Flask, SQLite, MariaDB, Kali Linux.",
 "lignes clients volées, sur 500":"customer rows stolen, out of 500","Base clients":"Customer database","Attaquant":"Attacker","Sans défenses":"Without defences","Avec défenses":"With defences",
 "Un mot de passe volé par phishing, une injection SQL dans la recherche, et toute la base sort.":"One password stolen by phishing, one SQL injection in the search box, and the whole database leaks.",
 "La MFA rend le mot de passe volé inutile, la requête paramétrée bloque l'injection SQL. Le SOC voit quand même la tentative.":"MFA makes the stolen password useless and the parameterised query blocks the SQL injection. The SOC still sees the attempt.",
@@ -407,6 +502,54 @@ $('cp').onclick=async()=>{const c=$('cp');try{await navigator.clipboard.writeTex
 "Envoyer un paquet":"Send a packet",
 "Image agrandie":"Enlarged image",
 "Fermer":"Close",
+"Stagiaire, 8 juin au 8 sept. 2026":"Intern, 8 June to 8 Sept. 2026",
+"Stagiaire, 1 juil. au 15 août 2026":"Intern, 1 July to 15 Aug. 2026",
+"Développeuse web stagiaire, été 2024":"Web developer intern, summer 2024",
+"Un mini-laboratoire SOC : détection réseau, supervision et alertes, centralisation des logs. J'y ai simulé des attaques contre une base de données, un serveur mail et une application web.":"A mini SOC lab: network detection, monitoring and alerts, centralised logs. I simulated attacks there against a database, a mail server and a web app.",
+"Des flux RSS, des API et des web scrapers alimentent un traitement, puis une analyse par IA":"RSS feeds, APIs and web scrapers feed a processing step, then an AI analysis",
+"Une attaque simulée passe par la détection avant sa cible, une alerte sonne et les logs gardent une trace":"A simulated attack goes through detection before its target, an alert rings and the logs keep a trace",
+"Une plateforme d'e-learning : cours, discussion et quiz":"An e-learning platform: courses, chat and quiz",
+"Traitement":"Processing",
+"Analyse IA":"AI analysis",
+"Attaque":"Attack",
+"Détection":"Detection",
+"Alerte":"Alert",
+"Base":"Database",
+"Base de données":"Database",
+"Serveur mail":"Mail server",
+"Application web":"Web app",
+"Cours":"Courses",
+"Discussion":"Chat",
+"Choisis une source et suis l'information.":"Pick a source and follow the information.",
+"Un flux RSS apporte une information.":"An RSS feed brings in a piece of information.",
+"Une API apporte une information.":"An API brings in a piece of information.",
+"Un web scraper apporte une information.":"A web scraper brings in a piece of information.",
+"Elle est traitée.":"It is processed.",
+"Elle est traitée, puis analysée par l'IA.":"It is processed, then analysed by AI.",
+"Choisis une cible et lance une attaque simulée.":"Pick a target and launch a simulated attack.",
+"Attaque simulée contre la base de données.":"Simulated attack against the database.",
+"Attaque simulée contre le serveur mail.":"Simulated attack against the mail server.",
+"Attaque simulée contre l'application web.":"Simulated attack against the web app.",
+"Repérée : l'alerte sonne et les logs gardent une trace.":"Spotted: the alert rings and the logs keep a trace.",
+"Les cours, avec le suivi de chaque élève.":"The courses, with tracking for each student.",
+"Les salons de discussion.":"The chat rooms.",
+"Le quiz. À toi de répondre.":"The quiz. Your turn to answer.",
+"HTTPS utilise quel port ?":"Which port does HTTPS use?",
+"Exact, 443.":"Correct, 443.",
+"Raté, essaie encore.":"Missed, try again.",
+"Bac":"High school",
+"17,24/20, mention Très Bien":"17.24/20, highest honours",
+"Baccalauréat en mathématiques":"Baccalaureate in mathematics",
+"Lycée Tabarka.":"Lycée Tabarka.",
+"Prépa":"Prep years",
+"Ingénieure":"Engineering",
+"Avec":"With",
+", le club de cybersécurité de ma faculté, et":", my faculty's cybersecurity club, and",
+", un média de la communauté cybersécurité en Tunisie.":", a media outlet for Tunisia's cybersecurity community.",
+"Retourne un badge pour voir mes missions.":"Flip a badge to see what I do.",
+"Coordinatrice des opérations":"Operations coordinator",
+"J'organise les opérations et la présence de Securipress pendant les événements, et je réalise des reportages avec les invités.":"I organise Securipress's operations and presence at events, and produce reports with the guests.",
+"Le trafic réseau est inspecté, une alerte sonne et les logs sont centralisés":"Network traffic is inspected, an alert rings and the logs are centralised",
 "Une plateforme web pour trouver, en Tunisie, un psychologue vérifié qui correspond vraiment à ses besoins.":"A web platform to find, in Tunisia, a verified psychologist who truly fits your needs.","Trois espaces : patient, psychologue et administrateur":"Three spaces: patient, psychologist and administrator","Un score de compatibilité calculé sur six critères, expliqué au patient":"A compatibility score based on six criteria, explained to the patient","Rendez-vous, disponibilités, avis et favoris":"Appointments, availability, reviews and favourites",
 "Angular, Tailwind CSS, Node.js, Express, PostgreSQL, JWT, Swagger, Docker Compose. Projet individuel.":"Angular, Tailwind CSS, Node.js, Express, PostgreSQL, JWT, Swagger, Docker Compose. Solo project.","Coche ce qui correspond entre le patient et le psychologue :":"Tick what matches between the patient and the psychologist:","% de compatibilité":"% match","Difficultés":"Concerns","Spécialités":"Specialties","Tranche d'âge":"Age group","Ville":"City","Langue":"Language",
 "Réseau campus GNS3":"GNS3 campus network","Un campus entier émulé : deux départements, quatre VLAN, et un serveur qui garde la trace de tout.":"A whole emulated campus: two departments, four VLANs, and a server that keeps track of everything.","Un routeur cœur, deux switches de distribution, quatre switches d'accès, huit postes":"One core router, two distribution switches, four access switches, eight hosts","Trunks, routage inter-VLAN et OSPF entre les départements":"Trunks, inter-VLAN routing and OSPF between departments","Logs centralisés avec rsyslog, un fichier par équipement":"Centralised logs with rsyslog, one file per device","Sept équipements Cisco supervisés avec LibreNMS en SNMP":"Seven Cisco devices monitored with LibreNMS over SNMP","Serveur syslog":"Syslog server","Tu es sur PC1. Choisis une destination et suis le paquet.":"You are on PC1. Pick a destination and follow the packet.",
@@ -420,7 +563,7 @@ $('cp').onclick=async()=>{const c=$('cp');try{await navigator.clipboard.writeTex
 "Avec Securinets FST, le club de cybersécurité de ma faculté.":"With Securinets FST, my faculty's cybersecurity club.","Co-présidente de CTF 103":"Co-president of CTF 103","L'événement annuel du club. Je coordonne les équipes et les tâches, je travaille sur le thème et la décoration, et je cherche sponsors et partenaires.":"The club's annual event. I coordinate the teams and tasks, work on the theme and decoration, and look for sponsors and partners.","Secrétaire générale":"General secretary","Communication, supervision, planification et organisation. Préparation des archives annuelles et de la documentation.":"Communication, supervision, planning and organisation. Preparing the annual archives and documentation.","Membre de l'équipe technique":"Technical team member","Animation de workshops et contribution à l'infrastructure des CTF et des hackathons du club.":"Running workshops and contributing to the infrastructure of the club's CTFs and hackathons.",
 "Capture mes trois flags":"Capture my three flags","Je joue des CTF en web exploitation et en reverse engineering, je participe à des compétitions nationales et je conçois des défis. En voici trois petits. Format :":"I play CTFs in web exploitation and reverse engineering, take part in national competitions and design challenges. Here are three small ones. Format:","Cette carte contient une phrase de trop. Elle porte la couleur du fond.":"This card has one sentence too many. It wears the background colour.","Bien vu : emna{inspecte_tout}":"Well spotted: emna{inspecte_tout}","Un indice":"A hint","Sélectionne tout le texte de la carte, ou ouvre l'inspecteur.":"Select all the text on the card, or open the inspector.","Chaque octet du flag est passé dans cette fonction. Fais le chemin inverse.":"Every byte of the flag went through this function. Work backwards.","Appliquer deux fois le même XOR redonne l'original.":"Applying the same XOR twice gives back the original.","Une ligne de syslog bavarde. Le nom d'utilisateur est louche.":"A chatty syslog line. The username looks suspicious.","Cet encodage n'est pas un chiffrement. Pense à base64.":"This encoding is not encryption. Think base64.","Ton flag":"Your flag","Valider":"Submit",
 "Raté. Vérifie le format et les accolades.":"Missed. Check the format and the braces.","3 sur 3. Bien joué ! Dis-le-moi dans ton mail, ça fera une très bonne première phrase.":"3 out of 3. Well done! Tell me in your email, it will make a great first line.",
-"On en ":"Let's ","parle":"talk"," ?":".","Pour un stage, un projet ou une question, écris-moi.":"For an internship, a part time or a project , write to me.","où me trouver":"where to find me","Tunis, Tunisie":"Tunis, Tunisia","Copier l'adresse e-mail":"Copy the email address","Copier":"Copy","Adresse copiée":"Address copied",
+"On en ":"Let's ","parle":"talk"," ?":".","Pour un stage, un projet ou une question, écris-moi.":"For an internship, a part-time job or a project, write to me.","où me trouver":"where to find me","Tunis, Tunisie":"Tunis, Tunisia","Copier l'adresse e-mail":"Copy the email address","Copier":"Copy","Adresse copiée":"Address copied",
 "Emna Briki, accueil":"Emna Briki, home","Badge d'Emna Briki avec sa photo. Le dos présente ses compétences.":"Emna Briki's badge with her photo. The back lists her skills.","Photo d'Emna Briki":"Photo of Emna Briki","Emna en personnage 3D, cheveux bruns ondulés et blazer noir, assise devant un ordinateur portable. Elle suit le curseur du regard.":"Emna as a 3D character, wavy brown hair and black blazer, sitting at a laptop. Her gaze follows the cursor.",
 "Le montage Forest Watch : un ordinateur affiche le tableau de bord, entouré de deux stations avec cartes, capteurs et antennes LoRa":"The Forest Watch build: a laptop shows the dashboard, surrounded by two stations with boards, sensors and LoRa antennas","Forêt avec deux stations LoRa et une gateway sur une colline":"Forest with two LoRa stations and a gateway on a hill","500 points, un par client, qui passent de la base vers l'attaquant quand les défenses sont coupées":"500 dots, one per customer, moving from the database to the attacker when the defences are off","Le distributeur monté : réservoir d'eau, boîte de croquettes, caméra et deux gamelles":"The assembled feeder: water tank, kibble box, camera and two bowls","L'intérieur du boîtier en bois : ESP32, relais, batteries et câblage":"Inside the wooden case: ESP32, relay, batteries and wiring","Un chat noir à côté d'un distributeur de croquettes":"A black cat next to a kibble feeder","Topologie du réseau : choisis une destination pour PC1":"Network topology: pick a destination for PC1"};
 /* étiquettes des points : la partie avant « : », sans point final */
